@@ -1,0 +1,198 @@
+---
+const links = [
+  { name: 'Layanan', href: '#layanan' },
+  { name: 'Portofolio', href: '#portfolio' },
+  { name: 'Estimasi Harga', href: '#kalkulator' },
+  { name: 'FAQ', href: '#faq' },
+];
+---
+
+<header id="main-nav" class="fixed inset-x-0 top-0 z-50">
+  <div
+    id="nav-bg"
+    class="pointer-events-none absolute inset-0 transform-gpu border-b border-stone-200 bg-white/80 opacity-0 shadow-sm backdrop-blur-md transition-opacity duration-300"
+  >
+  </div>
+
+  <div class="relative z-50 mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-8">
+    <a
+      href="#"
+      class="text-2xl font-extrabold tracking-tighter text-stone-900 transition-colors duration-300"
+      id="logo-text"
+    >
+      Nirwana<span class="text-emerald-600">.</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="text-sm font-medium text-stone-600 transition-colors hover:text-emerald-700"
+          >
+            {link.name}
+          </a>
+        ))
+      }
+      <a
+        href="#kalkulator"
+        class="rounded-full bg-emerald-700 px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-emerald-800 hover:shadow-lg hover:shadow-emerald-700/30"
+      >
+        Konsultasi
+      </a>
+    </nav>
+
+    <button
+      id="mobile-menu-btn"
+      class="p-2 text-stone-900 transition-colors duration-300 focus:outline-none md:hidden"
+      aria-label="Toggle Menu"
+    >
+      <div class="flex h-5 w-6 flex-col items-end justify-between">
+        <span
+          class="h-0.5 w-full origin-left transform bg-current transition-transform duration-300"
+        ></span>
+        <span class="h-0.5 w-3/4 transform bg-current transition-all duration-300"></span>
+        <span
+          class="h-0.5 w-full origin-left transform bg-current transition-transform duration-300"
+        ></span>
+      </div>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="pointer-events-none fixed inset-0 z-40 flex transform-gpu flex-col overflow-y-auto bg-emerald-950 px-8 pt-28 pb-8 opacity-0 transition-opacity duration-300"
+  >
+    <nav class="flex flex-col gap-6">
+      {
+        links.map((link, index) => (
+          <a
+            href={link.href}
+            class="mobile-link translate-y-8 font-serif text-4xl text-emerald-50 italic opacity-0 transition-all duration-300 hover:text-emerald-400"
+            data-delay={index * 100}
+          >
+            {link.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div
+      class="mt-auto translate-y-8 pt-12 opacity-0 transition-all duration-300"
+      id="mobile-footer"
+      data-delay="400"
+    >
+      <div class="rounded-3xl border border-emerald-800 bg-emerald-900/50 p-6 backdrop-blur-sm">
+        <p class="mb-2 text-sm font-bold text-emerald-400">Kantor Studio</p>
+        <p class="mb-4 text-sm text-emerald-100/70">
+          Jl. Braga No. 99, Bandung<br />Jawa Barat, Indonesia
+        </p>
+        <a
+          href="#kalkulator"
+          class="mobile-link inline-block w-full rounded-xl bg-white px-6 py-3 text-center font-bold text-emerald-950"
+          data-delay="0"
+        >
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Ambil elemen background layer baru
+  const navBg = document.getElementById('nav-bg')!;
+  const btn = document.getElementById('mobile-menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const logo = document.getElementById('logo-text')!;
+
+  const line1 = btn.querySelector('span:nth-child(1)')!;
+  const line2 = btn.querySelector('span:nth-child(2)')!;
+  const line3 = btn.querySelector('span:nth-child(3)')!;
+
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+  const mobileFooter = document.getElementById('mobile-footer')!;
+
+  let isMenuOpen = false;
+
+  // Efek Scroll sekarang HANYA mengubah opacity pada navBg
+  window.addEventListener('scroll', () => {
+    if (isMenuOpen) return;
+
+    if (window.scrollY > 20) {
+      navBg.classList.remove('opacity-0');
+      navBg.classList.add('opacity-100');
+    } else {
+      navBg.classList.remove('opacity-100');
+      navBg.classList.add('opacity-0');
+    }
+  });
+
+  btn.addEventListener('click', () => {
+    isMenuOpen = !isMenuOpen;
+
+    if (isMenuOpen) {
+      document.body.classList.add('overflow-hidden');
+
+      // Sembunyikan background kaca saat menu buka
+      navBg.classList.remove('opacity-100');
+      navBg.classList.add('opacity-0');
+
+      menu.classList.remove('opacity-0', 'pointer-events-none');
+      menu.classList.add('opacity-100', 'pointer-events-auto');
+
+      logo.classList.replace('text-stone-900', 'text-white');
+      btn.classList.replace('text-stone-900', 'text-white');
+
+      line1.classList.add('rotate-45');
+      line2.classList.add('opacity-0');
+      line3.classList.add('-rotate-45');
+
+      mobileLinks.forEach((link) => {
+        if (link instanceof HTMLElement) {
+          link.style.transitionDelay = `${link.dataset.delay}ms`;
+          link.classList.remove('opacity-0', 'translate-y-8');
+        }
+      });
+      if (mobileFooter instanceof HTMLElement) {
+        mobileFooter.style.transitionDelay = `${mobileFooter.dataset.delay}ms`;
+        mobileFooter.classList.remove('opacity-0', 'translate-y-8');
+      }
+    } else {
+      document.body.classList.remove('overflow-hidden');
+
+      // Kembalikan background kaca jika posisi halaman sedang di-scroll
+      if (window.scrollY > 20) {
+        navBg.classList.remove('opacity-0');
+        navBg.classList.add('opacity-100');
+      }
+
+      menu.classList.remove('opacity-100', 'pointer-events-auto');
+      menu.classList.add('opacity-0', 'pointer-events-none');
+
+      logo.classList.replace('text-white', 'text-stone-900');
+      btn.classList.replace('text-white', 'text-stone-900');
+
+      line1.classList.remove('rotate-45');
+      line2.classList.remove('opacity-0');
+      line3.classList.remove('-rotate-45');
+
+      mobileLinks.forEach((link) => {
+        if (link instanceof HTMLElement) {
+          link.style.transitionDelay = '0ms';
+          link.classList.add('opacity-0', 'translate-y-8');
+        }
+      });
+      if (mobileFooter instanceof HTMLElement) {
+        mobileFooter.style.transitionDelay = '0ms';
+        mobileFooter.classList.add('opacity-0', 'translate-y-8');
+      }
+    }
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (isMenuOpen) btn.click();
+    });
+  });
+</script>

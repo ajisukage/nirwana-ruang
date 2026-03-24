@@ -1,0 +1,129 @@
+---
+const faqs = [
+  {
+    question: 'Apakah konsultasi awal dan survei lokasi dikenakan biaya?',
+    answer:
+      'Tidak. Konsultasi awal, diskusi konsep, dan survei lokasi untuk area Bandung Raya adalah 100% gratis. Kami percaya setiap proyek hebat dimulai dari diskusi yang nyaman tanpa tekanan.',
+  },
+  {
+    question: 'Berapa lama rata-rata proses pengerjaan interior?',
+    answer:
+      'Waktu pengerjaan sangat bergantung pada luasan dan kerumitan desain. Untuk apartemen studio (20-30m²) biasanya memakan waktu 3-4 minggu. Sedangkan untuk rumah tinggal penuh atau cafe (100m²+) berkisar antara 6-8 minggu setelah desain disetujui.',
+  },
+  {
+    question: 'Apakah saya harus membayar lunas di awal?',
+    answer:
+      'Tentu tidak. Kami menggunakan sistem termin (pembayaran bertahap) yang transparan. Biasanya dibagi menjadi 3 tahap: 40% Uang Muka (saat kontrak ditandatangani), 40% saat progres di lapangan mencapai 50%, dan 20% pelunasan setelah serah terima kunci dan Anda puas dengan hasilnya.',
+  },
+  {
+    question: 'Apakah bisa menggunakan jasa desainnya saja tanpa pengerjaan (build)?',
+    answer:
+      "Bisa. Kami menyediakan paket 'Design Only' di mana Anda akan mendapatkan gambar kerja lengkap, render 3D resolusi tinggi, dan Rencana Anggaran Biaya (RAB) yang bisa Anda berikan ke tukang atau kontraktor pilihan Anda sendiri.",
+  },
+  {
+    question: 'Apakah Nirwana Ruang melayani proyek di luar kota Bandung?',
+    answer:
+      'Saat ini fokus utama kami adalah area Bandung, Cimahi, dan sekitarnya untuk memastikan kualitas pengawasan proyek yang maksimal. Namun, untuk proyek komersial skala menengah-besar, kami terbuka untuk area Jabodetabek.',
+  },
+];
+---
+
+<section id="faq" class="relative bg-white py-24">
+  <div class="mx-auto max-w-4xl px-4 lg:px-8">
+    <div class="mb-16 text-center">
+      <h2 class="mb-4 text-4xl font-extrabold tracking-tight text-stone-900 md:text-5xl">
+        Jawaban untuk <span class="font-serif text-emerald-700 italic">Keraguan Anda.</span>
+      </h2>
+      <p class="text-lg text-stone-600">
+        Informasi transparan mengenai cara kami bekerja, biaya, dan komitmen waktu.
+      </p>
+    </div>
+
+    <div class="space-y-4" id="faq-container">
+      {
+        faqs.map((faq, index) => (
+          <div class="faq-item overflow-hidden rounded-2xl border border-stone-200 bg-stone-50 transition-all duration-300 hover:border-emerald-300 hover:shadow-md hover:shadow-emerald-900/5">
+            <button
+              class="faq-button flex w-full items-center justify-between px-6 py-6 text-left focus:outline-none"
+              aria-expanded="false"
+            >
+              <span class="pr-8 text-lg font-bold text-stone-900">{faq.question}</span>
+              <div class="faq-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-emerald-600 transition-transform duration-300">
+                <span class="absolute h-0.5 w-4 rounded-full bg-current" />
+                <span class="line-vertical absolute h-0.5 w-4 rotate-90 rounded-full bg-current transition-transform duration-300" />
+              </div>
+            </button>
+
+            <div class="faq-answer grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out">
+              <div class="overflow-hidden">
+                <div class="mt-2 border-t border-stone-200/50 px-6 pt-2 pb-6 leading-relaxed text-stone-600">
+                  {faq.answer}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  faqItems.forEach((item) => {
+    const button = item.querySelector('.faq-button');
+    const answer = item.querySelector('.faq-answer');
+    const icon = item.querySelector('.faq-icon');
+    const lineVertical = item.querySelector('.line-vertical');
+
+    button?.addEventListener('click', () => {
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+      // Opsional: Tutup FAQ lain yang sedang terbuka (Mode Akordion Tunggal)
+      faqItems.forEach((otherItem) => {
+        if (otherItem !== item) {
+          otherItem.querySelector('.faq-button')?.setAttribute('aria-expanded', 'false');
+          otherItem.querySelector('.faq-answer')?.classList.remove('grid-rows-[1fr]');
+          otherItem.querySelector('.faq-answer')?.classList.add('grid-rows-[0fr]');
+          otherItem.querySelector('.line-vertical')?.classList.remove('rotate-0');
+          otherItem.querySelector('.line-vertical')?.classList.add('rotate-90');
+          otherItem
+            .querySelector('.faq-icon')
+            ?.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+          otherItem
+            .querySelector('.faq-icon')
+            ?.classList.add('bg-white', 'text-emerald-600', 'border-stone-200');
+        }
+      });
+
+      if (!isExpanded) {
+        // BUKA
+        button.setAttribute('aria-expanded', 'true');
+        // Trik grid-rows-[1fr] akan memicu animasi tinggi konten
+        answer?.classList.remove('grid-rows-[0fr]');
+        answer?.classList.add('grid-rows-[1fr]');
+
+        // Animasi Ikon: Garis vertikal berputar 90 derajat hingga menumpuk dengan garis horizontal (menjadi 'minus')
+        lineVertical?.classList.remove('rotate-90');
+        lineVertical?.classList.add('rotate-0');
+
+        // Ubah warna ikon jadi hijau solid
+        icon?.classList.remove('bg-white', 'text-emerald-600', 'border-stone-200');
+        icon?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+      } else {
+        // TUTUP
+        button.setAttribute('aria-expanded', 'false');
+        answer?.classList.remove('grid-rows-[1fr]');
+        answer?.classList.add('grid-rows-[0fr]');
+
+        // Kembalikan Ikon jadi 'plus'
+        lineVertical?.classList.remove('rotate-0');
+        lineVertical?.classList.add('rotate-90');
+
+        icon?.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+        icon?.classList.add('bg-white', 'text-emerald-600', 'border-stone-200');
+      }
+    });
+  });
+</script>
